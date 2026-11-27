@@ -1138,7 +1138,7 @@ const STRINGS={
     c27_error:'Could not load re-enrolment data.',c27_retry:'Retry',c27_refresh:'Refresh',
     c27_isams_warn:'iSAMS data looks incomplete today &mdash; withdrawals are not counted until it is back.',
     c27_k_conf:'Confirmed 2027',c27_k_conf_f:'Re-enrolled + new &middot; vs {n} in 2026',c27_k_re:'Re-enrolled',c27_k_re_f:'{p} of {b} eligible',
-    c27_k_pend:'Pending',c27_k_pend_f:'No answer yet',c27_k_ret:'Retained',c27_k_ret_f:'Enrolment withheld',c27_rr_sheet:'{n} in the sheet',c27_rr_c6:'{n} graduating (C6)',c27_rr_wd:'{n} in Bajas',c27_rr_re:'{n} re-enrolled',c27_rr_un:'{n} to review',
+    c27_k_pend:'Pending',c27_k_pend_f:'No answer yet',c27_k_ret:'Retained',c27_k_ret_f:'Enrolment withheld',c27_rr_sheet:'{n} in the sheet',c27_rr_c6:'{n} graduating (C6)',c27_rr_wd:'{n} withdrawn',c27_rr_re:'{n} re-enrolled',c27_rr_un:'{n} to review',
     c27_k_wd:'Withdrawn',c27_k_wd_f:'Announced for 2027',c27_k_new:'New',c27_k_new_f:'Won &middot; 2027 pipeline',
     c27_s_progress:'Re-enrolment progress',c27_s_progress_meta:'Share of eligible students',
     c27_pace_ttl:'Cumulative re-enrolment',c27_pace_sub:'% of eligible students who re-enrolled, by response date',c27_pace_empty:'No responses yet.',
@@ -1149,7 +1149,7 @@ const STRINGS={
     c27_l_name:'Student',c27_l_grade:'2026 &rarr; 2027',c27_l_status:'Status',c27_l_date:'Date',c27_l_campus:'Campus',c27_l_source:'Source',
     c27_st_re:'Re-enrolled',c27_st_pend:'Pending',c27_st_ret:'Retained',c27_st_unb:'Retained &middot; not blocked',c27_st_wd:'Withdrawn',c27_st_new:'New',c27_st_rev:'To review',
     c27_rev_note:'Form answers, retained students and withdrawals that could not be matched to an iSAMS student (name typed differently, or ambiguous), plus students listed both in Bajas and in the form (they count as Withdrawn). Check them by hand.',
-    c27_rev_form:'Form',c27_rev_ret:'Retained list',c27_rev_wd:'Bajas sheet',c27_rev_conf:'In Bajas and in the form',c27_rev_manual:'Paper',c27_empty_list:'No students in this list.',c27_late:'joined later',c27_more:'Showing {n} of {t}',
+    c27_rev_form:'Form',c27_rev_ret:'Retained list',c27_rev_wd:'Bajas sheet',c27_rev_conf:'Withdrawn and also in the form',c27_rev_manual:'Paper',c27_empty_list:'No students in this list.',c27_mark:'Mark withdrawal',c27_mark_perm:'Confirmed 2027: mark withdrawals',c27_undo:'Undo',c27_marked_by:'marked by {u}',c27_saving:'Saving&hellip;',c27_mark_q:'Mark {n} as a withdrawal for 2027? It only affects this re-enrolment follow-up; iSAMS and Retention are not changed.',c27_undo_q:'Remove the withdrawal mark for {n}?',c27_mark_err:'The change could not be saved. Refresh and try again.',c27_late:'joined later',c27_more:'Showing {n} of {t}',
     c27_s_board:'Boarding 2027 &mdash; Quilmes',c27_s_board_meta:'As declared in the re-enrolment form',c27_b_day:'Day',c27_b_weekly:'Weekly boarding',c27_b_full:'Full boarding',
     pd_note:'2027 cohort projection by class. Adjust <b>Projected</b>, <b>Capacity</b> and <b>Teachers</b> per class (defaults pre-loaded from the sheet) to test the resulting <b>student/teacher ratio</b> and the <b>&Delta; vs 2026 per class</b>. Year-group totals are recomputed as the <b>sum of their classes</b>. In <b>College</b> there are no fixed classes &mdash; students rotate across subject sets &mdash; so Teachers and Ratio are tracked on the <b>College total</b>; per-grade Teachers start empty for what-if testing. &#9888; marks classes projected above capacity.',
     pd_pending:'Cohort/Teachers data pending in CALC_projection_detail',
@@ -1352,7 +1352,7 @@ const STRINGS={
     c27_error:'No se pudo cargar la rematriculaci&oacute;n.',c27_retry:'Reintentar',c27_refresh:'Actualizar',
     c27_isams_warn:'Los datos de iSAMS parecen incompletos hoy &mdash; las bajas no se cuentan hasta que vuelvan.',
     c27_k_conf:'Confirmados 2027',c27_k_conf_f:'Rematriculados + nuevos &middot; vs {n} en 2026',c27_k_re:'Rematriculados',c27_k_re_f:'{p} de {b} habilitados',
-    c27_k_pend:'Pendientes',c27_k_pend_f:'Todav&iacute;a sin respuesta',c27_k_ret:'Retenidos',c27_k_ret_f:'Matr&iacute;cula retenida',c27_rr_sheet:'{n} en la planilla',c27_rr_c6:'{n} egresan (C6)',c27_rr_wd:'{n} en Bajas',c27_rr_re:'{n} rematric.',c27_rr_un:'{n} a revisar',
+    c27_k_pend:'Pendientes',c27_k_pend_f:'Todav&iacute;a sin respuesta',c27_k_ret:'Retenidos',c27_k_ret_f:'Matr&iacute;cula retenida',c27_rr_sheet:'{n} en la planilla',c27_rr_c6:'{n} egresan (C6)',c27_rr_wd:'{n} de baja',c27_rr_re:'{n} rematric.',c27_rr_un:'{n} a revisar',
     c27_k_wd:'Bajas',c27_k_wd_f:'Anunciadas para 2027',c27_k_new:'Nuevos',c27_k_new_f:'Won &middot; pipeline 2027',
     c27_s_progress:'Avance de la rematriculaci&oacute;n',c27_s_progress_meta:'Sobre los alumnos habilitados',
     c27_pace_ttl:'Rematriculaci&oacute;n acumulada',c27_pace_sub:'% de habilitados que se rematricularon, por fecha de respuesta',c27_pace_empty:'Todav&iacute;a no hay respuestas.',
@@ -1363,7 +1363,7 @@ const STRINGS={
     c27_l_name:'Alumno',c27_l_grade:'2026 &rarr; 2027',c27_l_status:'Estado',c27_l_date:'Fecha',c27_l_campus:'Campus',c27_l_source:'Origen',
     c27_st_re:'Rematriculado',c27_st_pend:'Pendiente',c27_st_ret:'Retenido',c27_st_unb:'Retenido &middot; sin bloquear',c27_st_wd:'Baja',c27_st_new:'Nuevo',c27_st_rev:'A revisar',
     c27_rev_note:'Respuestas del formulario, retenidos y bajas que no se pudieron cruzar con un alumno de iSAMS (nombre escrito distinto, o ambiguo), m&aacute;s los alumnos que figuran en Bajas y en el formulario (cuentan como Baja). Revisalos a mano.',
-    c27_rev_form:'Formulario',c27_rev_ret:'Lista de retenidos',c27_rev_wd:'Hoja Bajas',c27_rev_conf:'En Bajas y en el formulario',c27_rev_manual:'Papel',c27_empty_list:'No hay alumnos en esta lista.',c27_late:'alta posterior',c27_more:'Mostrando {n} de {t}',
+    c27_rev_form:'Formulario',c27_rev_ret:'Lista de retenidos',c27_rev_wd:'Hoja Bajas',c27_rev_conf:'Baja y tambi&eacute;n en el formulario',c27_rev_manual:'Papel',c27_empty_list:'No hay alumnos en esta lista.',c27_mark:'Marcar baja',c27_mark_perm:'Confirmed 2027: marcar bajas',c27_undo:'Deshacer',c27_marked_by:'marcada por {u}',c27_saving:'Guardando&hellip;',c27_mark_q:'&iquest;Marcar a {n} como baja para 2027? Solo afecta este seguimiento de rematriculaci&oacute;n; no cambia iSAMS ni Retention.',c27_undo_q:'&iquest;Quitar la marca de baja de {n}?',c27_mark_err:'No se pudo guardar el cambio. Actualiz&aacute; y prob&aacute; de nuevo.',c27_late:'alta posterior',c27_more:'Mostrando {n} de {t}',
     c27_s_board:'Boarding 2027 &mdash; Quilmes',c27_s_board_meta:'Seg&uacute;n lo declarado en el formulario',c27_b_day:'Diarios',c27_b_weekly:'Residentes semanales',c27_b_full:'Residentes completos',
     pd_note:'Proyecci&oacute;n de cohortes 2027 por sal&oacute;n. Ajust&aacute; <b>Proyectado</b>, <b>Capacidad</b> y <b>Teachers</b> por sal&oacute;n (los valores por defecto vienen pre-cargados del sheet) para probar el <b>ratio alumnos/docente</b> resultante y la <b>&Delta; vs 2026 por sal&oacute;n</b>. Los totales por grado se recalculan como la <b>suma de sus salones</b>. En <b>College</b> no hay salones fijos &mdash; los alumnos rotan por materias y niveles (sets) &mdash; por eso Teachers y Ratio se calculan sobre el <b>total de College</b>. &#9888; marca salones proyectados por encima de la capacidad.',
     pd_pending:'Datos de Cohortes/Teachers pendientes en CALC_projection_detail',
@@ -1555,15 +1555,17 @@ let pvVis={billing:true,cohort:true}; // vistas de Projection visibles — admin
 // Confirmed 2027: recuento real de rematriculación + nuevos. Solo ADMIN_EMAIL; los datos (con nombres)
 // vienen de un endpoint aparte que valida el token (?confirmed=1&tok=…), nunca del payload público.
 let C27=null,c27At=0,c27Busy=false,c27F={st:'pend',g:'all',q:''};
+// Marcas de baja hechas en esta sesion (se reaplican sobre respuestas pedidas antes de guardarlas) y las que se estan guardando
+let c27Local=[],c27Saving={};
 // Permisos por persona: los manda el backend en D.me.perms (hoja "Acceso", ver acceso.js).
 // Si el backend todavía no los manda (versión vieja), se ve todo como antes y Confirmed 2027 solo el admin.
 // El orden importa: accSave_ manda un 0/1 por permiso en el orden de esta lista (debe
 // coincidir con ACC.KEYS de acceso.js). Las claves nuevas van al final.
-const ACC_KEYS=['resumen','admissions','retention','pv_billing','pv_cohort','pv_confirmed','pv_forecast','marketing','alumni','satisfaction'];
+const ACC_KEYS=['resumen','admissions','retention','pv_billing','pv_cohort','pv_confirmed','pv_forecast','marketing','alumni','satisfaction','c27_mark'];
 function can(k){
   if(D&&D.me&&D.me.perms)return !!D.me.perms[k];
   // Sin permisos del backend (versión vieja), Confirmed 2027 y el Forecast quedan solo para el admin
-  return(k==='pv_confirmed'||k==='pv_forecast')?userEmail===ADMIN_EMAIL:true;
+  return(k==='pv_confirmed'||k==='pv_forecast'||k==='c27_mark')?userEmail===ADMIN_EMAIL:true;
 }
 // =============================================================================
 // NOVEDADES / WHAT'S NEW (19/11/2026)
@@ -1575,6 +1577,9 @@ function can(k){
 // en lenguaje de uso, y con el permiso del tab que toca.
 // =============================================================================
 const NOVEDADES=[
+  {id:7,fecha:'27/11/2026',perm:'c27_mark',
+   es:'<b>Confirmed 2027 &middot; Seguimiento:</b> pod&eacute;s marcar un pendiente como baja con <b>Marcar baja</b>. Pasa a Bajas y se puede deshacer. No cambia iSAMS ni Retention.',
+   en:'<b>Confirmed 2027 &middot; Follow-up:</b> you can now flag a pending student with <b>Mark withdrawal</b>. They move to Withdrawn, and it can be undone. iSAMS and Retention are not changed.'},
   {id:6,fecha:'19/11/2026',perm:null,
    es:'<b>Novedades al entrar.</b> Cuando cambie algo que pod&eacute;s ver, te lo contamos ac&aacute;. Tambi&eacute;n en el pie: <b>Novedades</b>.',
    en:'<b>What&rsquo;s new on sign-in.</b> When something you can see changes, you&rsquo;ll find it here. Also in the footer: <b>What&rsquo;s new</b>.'},
@@ -3633,9 +3638,11 @@ function fetchC27(force){
   if(c27Busy)return;c27Busy=true;
   const cb='c27Cb_'+Date.now(),s=document.createElement('script');
   let done=false;
+  const asked=Date.now();
   const fin=d=>{
     if(done)return;done=true;c27Busy=false;clearTimeout(guard);
-    C27=d||{ok:false,error:'empty'};c27At=Date.now();window[cb]=function(){};s.remove();
+    C27=d||{ok:false,error:'empty'};c27At=Date.now();
+    if(C27.ok)c27Local.filter(m=>m.at>asked).forEach(c27ApplyMark);window[cb]=function(){};s.remove();
     if(activeTab==='proyeccion'&&projView==='confirmed')render();
   };
   window[cb]=fin;
@@ -3666,6 +3673,65 @@ function c27RetFoot(sc){
   const parts=[c27Fill(t('c27_rr_sheet'),{n:fN(a.sheet)})];
   [['c6','c27_rr_c6'],['wd','c27_rr_wd'],['re','c27_rr_re'],['unmatched','c27_rr_un']].forEach(([k,key])=>{if(a[k])parts.push('&minus;'+c27Fill(t(key),{n:fN(a[k])}));});
   return parts.join(' &middot; ');
+}
+/* Bajas marcadas desde el dashboard: solo mueven al alumno dentro de este seguimiento.
+   El servidor las guarda en CALC_confirmed_2027_marks; esto actualiza la copia en pantalla
+   (misma logica que c27ApplyMarks_ del Apps Script). */
+function c27ApplyMark(m){
+  const s=(C27.students||[]).find(x=>x.k===m.key);if(!s)return;
+  const rr=(C27.retRecon||{})[s.c];
+  if(m.action==='wd'){
+    if(s.st==='wd')return;
+    s.prev=s.st;s.prevD=s.d;s.st='wd';s.d=m.d;s.mk=m.by;
+    if(s.prev==='re')(C27.conflicts=C27.conflicts||[]).push({c:s.c,n:s.n,g:s.g27,d:s.prevD,k:s.k});
+    if(s.prev==='ret'&&rr)rr.wd++;
+  }else{
+    if(!s.mk)return;
+    if(s.prev==='re')C27.conflicts=(C27.conflicts||[]).filter(x=>x.k!==s.k);
+    if(s.prev==='ret'&&rr)rr.wd--;
+    s.st=s.prev||'pend';s.d=s.prevD||'';delete s.mk;delete s.prev;delete s.prevD;
+  }
+}
+// textos con entidades HTML -> texto plano para los dialogos del navegador
+function c27Plain(html){return elFromHTML('<span>'+html+'</span>').textContent;}
+// vuelve a dibujar la vista sin perder la posicion de la pagina ni de la lista
+function c27Redraw(){
+  if(activeTab!=='proyeccion'||projView!=='confirmed')return;
+  const y=window.scrollY,box=document.querySelector('#c27-list .tw'),ly=box?box.scrollTop:0;
+  render();
+  setTimeout(()=>{window.scrollTo(0,y);const b=document.querySelector('#c27-list .tw');if(b)b.scrollTop=ly;},60);
+}
+function c27SendMark(action,key){
+  if(c27Saving[key]||!C27||!C27.ok)return;
+  const s=C27.students.find(x=>x.k===key);if(!s)return;
+  if(!window.confirm(c27Plain(t(action==='wd'?'c27_mark_q':'c27_undo_q')).replace('{n}',()=>s.n)))return;
+  c27Saving[key]=1;c27RenderList();
+  const cb='c27Mk_'+Date.now(),sc=document.createElement('script');let done=false;
+  const fin=r=>{
+    if(done)return;done=true;clearTimeout(g);window[cb]=function(){};sc.remove();delete c27Saving[key];
+    // un servidor sin la version nueva ignora mark= y responde la lista: eso no es un guardado
+    if(r&&r.ok&&r.key===key){
+      const m={key:r.key,action:r.action,by:r.by,d:r.d,at:Date.now()};
+      c27Local.push(m);
+      if(C27&&C27.ok)c27ApplyMark(m);
+      c27Redraw();
+    }else{
+      c27RenderList();
+      window.alert(c27Plain(t('c27_mark_err'))+(r&&r.error?' ('+r.error+')':''));
+    }
+  };
+  window[cb]=fin;
+  const g=setTimeout(()=>fin({ok:false,error:'timeout'}),45000);
+  sc.onerror=()=>fin({ok:false,error:'network'});
+  sc.src=API_URL+'?confirmed=1&mark='+action+'&key='+encodeURIComponent(key)+'&tok='+encodeURIComponent(accessToken||'')+'&callback='+cb+'&t='+Date.now();
+  document.head.appendChild(sc);
+}
+// columna de accion del seguimiento: solo para quien tiene el permiso (Pendientes y Bajas)
+function c27ActionCell(x){
+  if(!x.k)return'<td></td>';
+  if(c27Saving[x.k])return'<td class="r"><span class="c27-sub">'+t('c27_saving')+'</span></td>';
+  const act=c27F.st==='pend'?'wd':(x.mk?'undo':'');
+  return'<td class="r">'+(act?'<button class="c27-btn" data-k="'+escHtml(x.k)+'" onclick="c27SendMark(\''+act+'\',this.dataset.k)">'+t(act==='wd'?'c27_mark':'c27_undo')+'</button>':'')+'</td>';
 }
 function c27Chip(st){return'<span class="c27-chip '+st+'">'+t('c27_st_'+st)+'</span>';}
 function buildConfirmed(wrap){
@@ -3784,14 +3850,15 @@ function c27RenderList(){
   if(qt.length)items=items.filter(x=>{const h=' '+norm(x.raw?String(x.n).replace(/<[^>]+>/g,''):x.n)+' ';return qt.every(w=>h.includes(' '+w));});
   items.sort((a,b)=>c27Ord(a.g27)-c27Ord(b.g27)||String(a.n).localeCompare(String(b.n)));
   const os=campus==='os',rev=c27F.st==='rev',total=items.length,MAX=500;
+  const acts=!!C27.canMark&&(c27F.st==='pend'||c27F.st==='wd');
   if(!total){el.innerHTML='<div class="empty-sub" style="padding:18px 0;color:var(--gray)">'+t('c27_empty_list')+'</div>';return;}
   const rows=items.slice(0,MAX).map(x=>{
     const chip=x.st==='ret'&&x.rs==='unb'?c27Chip('unb'):c27Chip(x.st);
     const gr=x.g26?x.g26+' &rarr; '+(x.g27||'&mdash;'):(x.g27||'&mdash;');
     const nm=(x.raw?x.n:escHtml(x.n))+(x.late?' <span class="c27-sub">'+t('c27_late')+'</span>':'');
-    return'<tr><td style="text-align:left">'+nm+'</td>'+(os?'<td>'+(x.c==='q'?'Quilmes':'North')+'</td>':'')+'<td>'+gr+'</td>'+(rev?'<td>'+escHtml(x.src||'')+'</td>':'<td>'+chip+'</td>')+'<td class="r">'+c27Date(x.d)+'</td></tr>';
+    return'<tr><td style="text-align:left">'+nm+'</td>'+(os?'<td>'+(x.c==='q'?'Quilmes':'North')+'</td>':'')+'<td>'+gr+'</td>'+(rev?'<td>'+escHtml(x.src||'')+'</td>':'<td>'+chip+(x.mk?' <span class="c27-sub">'+c27Fill(t('c27_marked_by'),{u:escHtml(String(x.mk).split('@')[0])})+'</span>':'')+'</td>')+'<td class="r">'+c27Date(x.d)+'</td>'+(acts?c27ActionCell(x):'')+'</tr>';
   }).join('');
-  el.innerHTML=(rev?'<div class="c27-note warn"><span>'+t('c27_rev_note')+'</span></div>':'')+'<div class="tw scroll-y" style="max-height:520px"><table><thead><tr><th>'+t('c27_l_name')+'</th>'+(os?'<th>'+t('c27_l_campus')+'</th>':'')+'<th>'+t('c27_l_grade')+'</th><th>'+(rev?t('c27_l_source'):t('c27_l_status'))+'</th><th class="r">'+t('c27_l_date')+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+(total>MAX?'<div class="c27-sub" style="margin:8px 0 0">'+c27Fill(t('c27_more'),{n:MAX,t:fN(total)})+'</div>':'');
+  el.innerHTML=(rev?'<div class="c27-note warn"><span>'+t('c27_rev_note')+'</span></div>':'')+'<div class="tw scroll-y" style="max-height:520px"><table><thead><tr><th>'+t('c27_l_name')+'</th>'+(os?'<th>'+t('c27_l_campus')+'</th>':'')+'<th>'+t('c27_l_grade')+'</th><th>'+(rev?t('c27_l_source'):t('c27_l_status'))+'</th><th class="r">'+t('c27_l_date')+'</th>'+(acts?'<th></th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+(total>MAX?'<div class="c27-sub" style="margin:8px 0 0">'+c27Fill(t('c27_more'),{n:MAX,t:fN(total)})+'</div>':'');
 }
 function drawC27Pace(){
   const el=document.getElementById('chart-c27-pace');if(!el||!C27||!C27.ok)return;
@@ -4692,7 +4759,7 @@ document.getElementById('mob-overlay').addEventListener('click',()=>{document.ge
 /* ============================== ADMIN ============================== */
 /* ── Admin → Personas y permisos (se guarda en la hoja "Acceso" vía ?setAccess, solo admin) ── */
 let accDraft=null,accOpen={},accDirty=false,accStatus={txt:'',cls:''},accBusy=false;
-function accLabel(k){return k.indexOf('pv_')===0?t(k):t('tab_'+k);}
+function accLabel(k){if(k==='c27_mark')return t('c27_mark_perm');return k.indexOf('pv_')===0?t(k):t('tab_'+k);}
 /* Orden de permisos AUTORITATIVO: el que declara el backend (D.access.keys).
    accSave manda un 0/1 por permiso en ese orden, así que usar la lista local contra un
    backend viejo correría los bits y le daría a la gente permisos que nadie le dio.
@@ -4712,7 +4779,7 @@ function buildAccess(){
   const rows=accDraft.map((u,i)=>{
     const isAdm=u.email===ADMIN_EMAIL,n=accKeys().filter(k=>u.perms[k]).length;
     const cnt=isAdm?'<span class="acc-cnt adm">'+t('acc_admin')+'</span>':'<span class="acc-cnt">'+n+'/'+accKeys().length+'</span>';
-    const body=isAdm?'':'<div class="acc-perms"><div class="acc-grp">'+t('acc_grp_tabs')+'</div>'+['resumen','admissions','retention','marketing','alumni','satisfaction'].map(k=>pill(u,i,k)).join('')+'<div class="acc-grp">'+t('acc_grp_proj')+'</div>'+['pv_billing','pv_cohort','pv_forecast','pv_confirmed'].filter(k=>accKeys().indexOf(k)>-1).map(k=>pill(u,i,k)).join('')+'<div><button class="acc-del" onclick="accRemove('+i+')">'+t('acc_remove')+'</button></div></div>';
+    const body=isAdm?'':'<div class="acc-perms"><div class="acc-grp">'+t('acc_grp_tabs')+'</div>'+['resumen','admissions','retention','marketing','alumni','satisfaction'].map(k=>pill(u,i,k)).join('')+'<div class="acc-grp">'+t('acc_grp_proj')+'</div>'+['pv_billing','pv_cohort','pv_forecast','pv_confirmed','c27_mark'].filter(k=>accKeys().indexOf(k)>-1).map(k=>pill(u,i,k)).join('')+'<div><button class="acc-del" onclick="accRemove('+i+')">'+t('acc_remove')+'</button></div></div>';
     return'<div class="acc-row'+(accOpen[u.email]&&!isAdm?' open':'')+'"><div class="acc-head"'+(isAdm?'':' onclick="accToggleOpen('+i+')"')+'><span class="acc-mail" title="'+escHtml(u.email)+'">'+escHtml(u.email)+'</span>'+cnt+(isAdm?'':'<span class="acc-chev">&#9656;</span>')+'</div>'+body+'</div>';
   }).join('');
   w.innerHTML='<div class="acc-note">'+t('acc_note')+' '+t('acc_new_default')+'</div>'+(D.access.legacy?'<div class="acc-note" style="color:var(--amber)">'+t('acc_legacy')+'</div>':'')
