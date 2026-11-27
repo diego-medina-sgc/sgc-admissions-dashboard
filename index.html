@@ -1577,6 +1577,9 @@ function can(k){
 // en lenguaje de uso, y con el permiso del tab que toca.
 // =============================================================================
 const NOVEDADES=[
+  {id:8,fecha:'27/11/2026',perm:'c27_mark',
+   es:'<b>Confirmed 2027 &middot; Retenidos:</b> ahora tambi&eacute;n ten&eacute;s <b>Marcar baja</b> ac&aacute;, para cuando un retenido oficializa la baja. <b>Deshacer</b> lo devuelve a Retenidos.',
+   en:'<b>Confirmed 2027 &middot; Retained:</b> <b>Mark withdrawal</b> is now here too, for when a retained student makes the withdrawal official. <b>Undo</b> moves them back to Retained.'},
   {id:7,fecha:'27/11/2026',perm:'c27_mark',
    es:'<b>Confirmed 2027 &middot; Seguimiento:</b> pod&eacute;s marcar un pendiente como baja con <b>Marcar baja</b>. Pasa a Bajas y se puede deshacer. No cambia iSAMS ni Retention.',
    en:'<b>Confirmed 2027 &middot; Follow-up:</b> you can now flag a pending student with <b>Mark withdrawal</b>. They move to Withdrawn, and it can be undone. iSAMS and Retention are not changed.'},
@@ -3726,11 +3729,11 @@ function c27SendMark(action,key){
   sc.src=API_URL+'?confirmed=1&mark='+action+'&key='+encodeURIComponent(key)+'&tok='+encodeURIComponent(accessToken||'')+'&callback='+cb+'&t='+Date.now();
   document.head.appendChild(sc);
 }
-// columna de accion del seguimiento: solo para quien tiene el permiso (Pendientes y Bajas)
+// columna de accion del seguimiento: solo para quien tiene el permiso (Pendientes, Retenidos y Bajas)
 function c27ActionCell(x){
   if(!x.k)return'<td></td>';
   if(c27Saving[x.k])return'<td class="r"><span class="c27-sub">'+t('c27_saving')+'</span></td>';
-  const act=c27F.st==='pend'?'wd':(x.mk?'undo':'');
+  const act=(c27F.st==='pend'||c27F.st==='ret')?'wd':(x.mk?'undo':'');
   return'<td class="r">'+(act?'<button class="c27-btn" data-k="'+escHtml(x.k)+'" onclick="c27SendMark(\''+act+'\',this.dataset.k)">'+t(act==='wd'?'c27_mark':'c27_undo')+'</button>':'')+'</td>';
 }
 function c27Chip(st){return'<span class="c27-chip '+st+'">'+t('c27_st_'+st)+'</span>';}
@@ -3850,7 +3853,7 @@ function c27RenderList(){
   if(qt.length)items=items.filter(x=>{const h=' '+norm(x.raw?String(x.n).replace(/<[^>]+>/g,''):x.n)+' ';return qt.every(w=>h.includes(' '+w));});
   items.sort((a,b)=>c27Ord(a.g27)-c27Ord(b.g27)||String(a.n).localeCompare(String(b.n)));
   const os=campus==='os',rev=c27F.st==='rev',total=items.length,MAX=500;
-  const acts=!!C27.canMark&&(c27F.st==='pend'||c27F.st==='wd');
+  const acts=!!C27.canMark&&['pend','ret','wd'].indexOf(c27F.st)>-1;
   if(!total){el.innerHTML='<div class="empty-sub" style="padding:18px 0;color:var(--gray)">'+t('c27_empty_list')+'</div>';return;}
   const rows=items.slice(0,MAX).map(x=>{
     const chip=x.st==='ret'&&x.rs==='unb'?c27Chip('unb'):c27Chip(x.st);
