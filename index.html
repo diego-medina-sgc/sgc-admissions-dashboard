@@ -500,6 +500,7 @@ tbody tr.bd-live-row td{background:#E6F7F9;font-weight:600;}
 .c27-search:focus,.c27-sel:focus{outline:2px solid var(--teal);outline-offset:1px;}
 .c27-sel{font-family:'Asap',sans-serif;font-size:.8rem;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;}
 .c27-sub{color:var(--gray);font-size:.7rem;margin-left:6px;}
+.c27-reason{text-align:left;font-size:.74rem;color:var(--text-muted);line-height:1.35;min-width:180px;max-width:340px;white-space:normal;}
 .c27-zero{color:var(--gray);opacity:.55;}
 [data-theme="dark"] .c27-note{background:rgba(38,198,214,.10);border-color:rgba(38,198,214,.28);}
 [data-theme="dark"] .c27-note.warn{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3);color:#F59E0B;}
@@ -1146,7 +1147,7 @@ const STRINGS={
     c27_grades_note:'<b>Eligible</b> = 2026 students moving up into that year group. <b>Confirmed</b> = re-enrolled + new. <b>2026 today</b> = students in that same year group now.',
     c27_c_yg:'Year Group',c27_c_base:'Eligible',c27_c_re:'Re-enrolled',c27_c_pct:'%',c27_c_ret:'Retained',c27_c_wd:'Withdrawn',c27_c_pend:'Pending',c27_c_new:'New',c27_c_conf:'Confirmed',c27_c_cur:'2026 today',
     c27_s_list:'Follow-up',c27_s_list_meta:'Students by status',c27_all_grades:'All year groups',c27_search:'Search name',
-    c27_l_name:'Student',c27_l_grade:'2026 &rarr; 2027',c27_l_status:'Status',c27_l_date:'Date',c27_l_campus:'Campus',c27_l_source:'Source',
+    c27_l_name:'Student',c27_l_grade:'2026 &rarr; 2027',c27_l_status:'Status',c27_l_date:'Date',c27_l_reason:'Reason',c27_l_campus:'Campus',c27_l_source:'Source',
     c27_st_re:'Re-enrolled',c27_st_pend:'Pending',c27_st_ret:'Retained',c27_st_unb:'Retained &middot; not blocked',c27_st_wd:'Withdrawn',c27_st_new:'New',c27_st_rev:'To review',
     c27_rev_note:'Form answers, retained students and withdrawals that could not be matched to an iSAMS student (name typed differently, or ambiguous), plus students listed both in Bajas and in the form (they count as Withdrawn). Check them by hand.',
     c27_rev_form:'Form',c27_rev_ret:'Retained list',c27_rev_wd:'Bajas sheet',c27_rev_conf:'Withdrawn and also in the form',c27_rev_manual:'Paper',c27_empty_list:'No students in this list.',c27_mark:'Mark withdrawal',c27_mark_perm:'Confirmed 2027: mark withdrawals',c27_undo:'Undo',c27_marked_by:'marked by {u}',c27_saving:'Saving&hellip;',c27_mark_q:'Mark {n} as a withdrawal for 2027? It only affects this re-enrolment follow-up; iSAMS and Retention are not changed.',c27_undo_q:'Remove the withdrawal mark for {n}?',c27_mark_err:'The change could not be saved. Refresh and try again.',c27_late:'joined later',c27_more:'Showing {n} of {t}',
@@ -1360,7 +1361,7 @@ const STRINGS={
     c27_grades_note:'<b>Habilitados</b> = alumnos 2026 que pasan a ese curso. <b>Confirmados</b> = rematriculados + nuevos. <b>Hoy 2026</b> = alumnos que hoy cursan ese mismo grado.',
     c27_c_yg:'Year Group',c27_c_base:'Habilitados',c27_c_re:'Rematric.',c27_c_pct:'%',c27_c_ret:'Retenidos',c27_c_wd:'Bajas',c27_c_pend:'Pendientes',c27_c_new:'Nuevos',c27_c_conf:'Confirmados',c27_c_cur:'Hoy 2026',
     c27_s_list:'Seguimiento',c27_s_list_meta:'Alumnos por estado',c27_all_grades:'Todos los cursos',c27_search:'Buscar nombre',
-    c27_l_name:'Alumno',c27_l_grade:'2026 &rarr; 2027',c27_l_status:'Estado',c27_l_date:'Fecha',c27_l_campus:'Campus',c27_l_source:'Origen',
+    c27_l_name:'Alumno',c27_l_grade:'2026 &rarr; 2027',c27_l_status:'Estado',c27_l_date:'Fecha',c27_l_reason:'Motivo',c27_l_campus:'Campus',c27_l_source:'Origen',
     c27_st_re:'Rematriculado',c27_st_pend:'Pendiente',c27_st_ret:'Retenido',c27_st_unb:'Retenido &middot; sin bloquear',c27_st_wd:'Baja',c27_st_new:'Nuevo',c27_st_rev:'A revisar',
     c27_rev_note:'Respuestas del formulario, retenidos y bajas que no se pudieron cruzar con un alumno de iSAMS (nombre escrito distinto, o ambiguo), m&aacute;s los alumnos que figuran en Bajas y en el formulario (cuentan como Baja). Revisalos a mano.',
     c27_rev_form:'Formulario',c27_rev_ret:'Lista de retenidos',c27_rev_wd:'Hoja Bajas',c27_rev_conf:'Baja y tambi&eacute;n en el formulario',c27_rev_manual:'Papel',c27_empty_list:'No hay alumnos en esta lista.',c27_mark:'Marcar baja',c27_mark_perm:'Confirmed 2027: marcar bajas',c27_undo:'Deshacer',c27_marked_by:'marcada por {u}',c27_saving:'Guardando&hellip;',c27_mark_q:'&iquest;Marcar a {n} como baja para 2027? Solo afecta este seguimiento de rematriculaci&oacute;n; no cambia iSAMS ni Retention.',c27_undo_q:'&iquest;Quitar la marca de baja de {n}?',c27_mark_err:'No se pudo guardar el cambio. Actualiz&aacute; y prob&aacute; de nuevo.',c27_late:'alta posterior',c27_more:'Mostrando {n} de {t}',
@@ -1577,6 +1578,9 @@ function can(k){
 // en lenguaje de uso, y con el permiso del tab que toca.
 // =============================================================================
 const NOVEDADES=[
+  {id:9,fecha:'03/12/2026',perm:'pv_confirmed',
+   es:'<b>Confirmed 2027 &middot; Bajas:</b> la lista muestra el motivo cargado en las hojas de Bajas de Quilmes y North.',
+   en:'<b>Confirmed 2027 &middot; Withdrawn:</b> the list now shows the reason recorded in the Quilmes and North withdrawal sheets.'},
   {id:8,fecha:'27/11/2026',perm:'c27_mark',
    es:'<b>Confirmed 2027 &middot; Retenidos:</b> ahora tambi&eacute;n ten&eacute;s <b>Marcar baja</b> ac&aacute;, para cuando un retenido oficializa la baja. <b>Deshacer</b> lo devuelve a Retenidos.',
    en:'<b>Confirmed 2027 &middot; Retained:</b> <b>Mark withdrawal</b> is now here too, for when a retained student makes the withdrawal official. <b>Undo</b> moves them back to Retained.'},
@@ -3853,15 +3857,16 @@ function c27RenderList(){
   if(qt.length)items=items.filter(x=>{const h=' '+norm(x.raw?String(x.n).replace(/<[^>]+>/g,''):x.n)+' ';return qt.every(w=>h.includes(' '+w));});
   items.sort((a,b)=>c27Ord(a.g27)-c27Ord(b.g27)||String(a.n).localeCompare(String(b.n)));
   const os=campus==='os',rev=c27F.st==='rev',total=items.length,MAX=500;
+  const wdv=c27F.st==='wd'; // Bajas: columna con el motivo de la hoja Bajas
   const acts=!!C27.canMark&&['pend','ret','wd'].indexOf(c27F.st)>-1;
   if(!total){el.innerHTML='<div class="empty-sub" style="padding:18px 0;color:var(--gray)">'+t('c27_empty_list')+'</div>';return;}
   const rows=items.slice(0,MAX).map(x=>{
     const chip=x.st==='ret'&&x.rs==='unb'?c27Chip('unb'):c27Chip(x.st);
     const gr=x.g26?x.g26+' &rarr; '+(x.g27||'&mdash;'):(x.g27||'&mdash;');
     const nm=(x.raw?x.n:escHtml(x.n))+(x.late?' <span class="c27-sub">'+t('c27_late')+'</span>':'');
-    return'<tr><td style="text-align:left">'+nm+'</td>'+(os?'<td>'+(x.c==='q'?'Quilmes':'North')+'</td>':'')+'<td>'+gr+'</td>'+(rev?'<td>'+escHtml(x.src||'')+'</td>':'<td>'+chip+(x.mk?' <span class="c27-sub">'+c27Fill(t('c27_marked_by'),{u:escHtml(String(x.mk).split('@')[0])})+'</span>':'')+'</td>')+'<td class="r">'+c27Date(x.d)+'</td>'+(acts?c27ActionCell(x):'')+'</tr>';
+    return'<tr><td style="text-align:left">'+nm+'</td>'+(os?'<td>'+(x.c==='q'?'Quilmes':'North')+'</td>':'')+'<td>'+gr+'</td>'+(rev?'<td>'+escHtml(x.src||'')+'</td>':'<td>'+chip+(x.mk?' <span class="c27-sub">'+c27Fill(t('c27_marked_by'),{u:escHtml(String(x.mk).split('@')[0])})+'</span>':'')+'</td>')+(wdv?'<td class="c27-reason">'+(x.r?escHtml(x.r):'<span class="c27-zero">&mdash;</span>')+'</td>':'')+'<td class="r">'+c27Date(x.d)+'</td>'+(acts?c27ActionCell(x):'')+'</tr>';
   }).join('');
-  el.innerHTML=(rev?'<div class="c27-note warn"><span>'+t('c27_rev_note')+'</span></div>':'')+'<div class="tw scroll-y" style="max-height:520px"><table><thead><tr><th>'+t('c27_l_name')+'</th>'+(os?'<th>'+t('c27_l_campus')+'</th>':'')+'<th>'+t('c27_l_grade')+'</th><th>'+(rev?t('c27_l_source'):t('c27_l_status'))+'</th><th class="r">'+t('c27_l_date')+'</th>'+(acts?'<th></th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+(total>MAX?'<div class="c27-sub" style="margin:8px 0 0">'+c27Fill(t('c27_more'),{n:MAX,t:fN(total)})+'</div>':'');
+  el.innerHTML=(rev?'<div class="c27-note warn"><span>'+t('c27_rev_note')+'</span></div>':'')+'<div class="tw scroll-y" style="max-height:520px"><table><thead><tr><th>'+t('c27_l_name')+'</th>'+(os?'<th>'+t('c27_l_campus')+'</th>':'')+'<th>'+t('c27_l_grade')+'</th><th>'+(rev?t('c27_l_source'):t('c27_l_status'))+'</th>'+(wdv?'<th>'+t('c27_l_reason')+'</th>':'')+'<th class="r">'+t('c27_l_date')+'</th>'+(acts?'<th></th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+(total>MAX?'<div class="c27-sub" style="margin:8px 0 0">'+c27Fill(t('c27_more'),{n:MAX,t:fN(total)})+'</div>':'');
 }
 function drawC27Pace(){
   const el=document.getElementById('chart-c27-pace');if(!el||!C27||!C27.ok)return;
