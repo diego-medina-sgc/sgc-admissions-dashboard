@@ -1579,8 +1579,8 @@ function can(k){
 // =============================================================================
 const NOVEDADES=[
   {id:9,fecha:'03/12/2026',perm:'pv_confirmed',
-   es:'<b>Confirmed 2027 &middot; Bajas:</b> la lista muestra el motivo cargado en las hojas de Bajas de Quilmes y North.',
-   en:'<b>Confirmed 2027 &middot; Withdrawn:</b> the list now shows the reason recorded in the Quilmes and North withdrawal sheets.'},
+   es:'<b>Confirmed 2027 &middot; Bajas:</b> la lista muestra el motivo de cada baja, y en Quilmes suma el listado de leavers de Admisiones.',
+   en:'<b>Confirmed 2027 &middot; Withdrawn:</b> the list now shows the reason for each withdrawal, and Quilmes also reads the Admissions leavers list.'},
   {id:8,fecha:'27/11/2026',perm:'c27_mark',
    es:'<b>Confirmed 2027 &middot; Retenidos:</b> ahora tambi&eacute;n ten&eacute;s <b>Marcar baja</b> ac&aacute;, para cuando un retenido oficializa la baja. <b>Deshacer</b> lo devuelve a Retenidos.',
    en:'<b>Confirmed 2027 &middot; Retained:</b> <b>Mark withdrawal</b> is now here too, for when a retained student makes the withdrawal official. <b>Undo</b> moves them back to Retained.'},
@@ -3864,7 +3864,7 @@ function c27RenderList(){
     const chip=x.st==='ret'&&x.rs==='unb'?c27Chip('unb'):c27Chip(x.st);
     const gr=x.g26?x.g26+' &rarr; '+(x.g27||'&mdash;'):(x.g27||'&mdash;');
     const nm=(x.raw?x.n:escHtml(x.n))+(x.late?' <span class="c27-sub">'+t('c27_late')+'</span>':'');
-    return'<tr><td style="text-align:left">'+nm+'</td>'+(os?'<td>'+(x.c==='q'?'Quilmes':'North')+'</td>':'')+'<td>'+gr+'</td>'+(rev?'<td>'+escHtml(x.src||'')+'</td>':'<td>'+chip+(x.mk?' <span class="c27-sub">'+c27Fill(t('c27_marked_by'),{u:escHtml(String(x.mk).split('@')[0])})+'</span>':'')+'</td>')+(wdv?'<td class="c27-reason">'+(x.r?escHtml(x.r):'<span class="c27-zero">&mdash;</span>')+'</td>':'')+'<td class="r">'+c27Date(x.d)+'</td>'+(acts?c27ActionCell(x):'')+'</tr>';
+    return'<tr><td style="text-align:left">'+nm+'</td>'+(os?'<td>'+(x.c==='q'?'Quilmes':'North')+'</td>':'')+'<td>'+gr+'</td>'+(rev?'<td>'+escHtml(x.src||'')+'</td>':'<td>'+chip+(x.mk?' <span class="c27-sub">'+c27Fill(t('c27_marked_by'),{u:escHtml(String(x.mk).split('@')[0])})+'</span>':'')+'</td>')+(wdv?'<td class="c27-reason"'+(x.r&&x.r.length>160?' title="'+escHtml(x.r)+'"':'')+'>'+(x.r?escHtml(x.r.length>160?x.r.slice(0,157)+'\u2026':x.r):'<span class="c27-zero">&mdash;</span>')+'</td>':'')+'<td class="r">'+c27Date(x.d)+'</td>'+(acts?c27ActionCell(x):'')+'</tr>';
   }).join('');
   el.innerHTML=(rev?'<div class="c27-note warn"><span>'+t('c27_rev_note')+'</span></div>':'')+'<div class="tw scroll-y" style="max-height:520px"><table><thead><tr><th>'+t('c27_l_name')+'</th>'+(os?'<th>'+t('c27_l_campus')+'</th>':'')+'<th>'+t('c27_l_grade')+'</th><th>'+(rev?t('c27_l_source'):t('c27_l_status'))+'</th>'+(wdv?'<th>'+t('c27_l_reason')+'</th>':'')+'<th class="r">'+t('c27_l_date')+'</th>'+(acts?'<th></th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+(total>MAX?'<div class="c27-sub" style="margin:8px 0 0">'+c27Fill(t('c27_more'),{n:MAX,t:fN(total)})+'</div>':'');
 }
