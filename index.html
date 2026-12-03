@@ -3858,13 +3858,15 @@ function c27RenderList(){
   items.sort((a,b)=>c27Ord(a.g27)-c27Ord(b.g27)||String(a.n).localeCompare(String(b.n)));
   const os=campus==='os',rev=c27F.st==='rev',total=items.length,MAX=500;
   const wdv=c27F.st==='wd'; // Bajas: columna con el motivo de la hoja Bajas
+  // el motivo sigue al toggle de idioma (el servidor lo manda traducido); si no viene, el original
+  const rz=x=>(lang==='en'?x.rEn:x.rEs)||x.r||'';
   const acts=!!C27.canMark&&['pend','ret','wd'].indexOf(c27F.st)>-1;
   if(!total){el.innerHTML='<div class="empty-sub" style="padding:18px 0;color:var(--gray)">'+t('c27_empty_list')+'</div>';return;}
   const rows=items.slice(0,MAX).map(x=>{
     const chip=x.st==='ret'&&x.rs==='unb'?c27Chip('unb'):c27Chip(x.st);
     const gr=x.g26?x.g26+' &rarr; '+(x.g27||'&mdash;'):(x.g27||'&mdash;');
     const nm=(x.raw?x.n:escHtml(x.n))+(x.late?' <span class="c27-sub">'+t('c27_late')+'</span>':'');
-    return'<tr><td style="text-align:left">'+nm+'</td>'+(os?'<td>'+(x.c==='q'?'Quilmes':'North')+'</td>':'')+'<td>'+gr+'</td>'+(rev?'<td>'+escHtml(x.src||'')+'</td>':'<td>'+chip+(x.mk?' <span class="c27-sub">'+c27Fill(t('c27_marked_by'),{u:escHtml(String(x.mk).split('@')[0])})+'</span>':'')+'</td>')+(wdv?'<td class="c27-reason"'+(x.r&&x.r.length>160?' title="'+escHtml(x.r)+'"':'')+'>'+(x.r?escHtml(x.r.length>160?x.r.slice(0,157)+'\u2026':x.r):'<span class="c27-zero">&mdash;</span>')+'</td>':'')+'<td class="r">'+c27Date(x.d)+'</td>'+(acts?c27ActionCell(x):'')+'</tr>';
+    return'<tr><td style="text-align:left">'+nm+'</td>'+(os?'<td>'+(x.c==='q'?'Quilmes':'North')+'</td>':'')+'<td>'+gr+'</td>'+(rev?'<td>'+escHtml(x.src||'')+'</td>':'<td>'+chip+(x.mk?' <span class="c27-sub">'+c27Fill(t('c27_marked_by'),{u:escHtml(String(x.mk).split('@')[0])})+'</span>':'')+'</td>')+(wdv?(R=>'<td class="c27-reason"'+(R.length>160?' title="'+escHtml(R)+'"':'')+'>'+(R?escHtml(R.length>160?R.slice(0,157)+'\u2026':R):'<span class="c27-zero">&mdash;</span>')+'</td>')(rz(x)):'')+'<td class="r">'+c27Date(x.d)+'</td>'+(acts?c27ActionCell(x):'')+'</tr>';
   }).join('');
   el.innerHTML=(rev?'<div class="c27-note warn"><span>'+t('c27_rev_note')+'</span></div>':'')+'<div class="tw scroll-y" style="max-height:520px"><table><thead><tr><th>'+t('c27_l_name')+'</th>'+(os?'<th>'+t('c27_l_campus')+'</th>':'')+'<th>'+t('c27_l_grade')+'</th><th>'+(rev?t('c27_l_source'):t('c27_l_status'))+'</th>'+(wdv?'<th>'+t('c27_l_reason')+'</th>':'')+'<th class="r">'+t('c27_l_date')+'</th>'+(acts?'<th></th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+(total>MAX?'<div class="c27-sub" style="margin:8px 0 0">'+c27Fill(t('c27_more'),{n:MAX,t:fN(total)})+'</div>':'');
 }
